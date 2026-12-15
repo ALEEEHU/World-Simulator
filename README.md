@@ -947,6 +947,17 @@ Yujie Guo, Lingteng Qiu, Yihui Yang, Yudong Jin, Rui Peng, Zilong Dong, Xiaowei 
 On-the-fly dynamic reconstruction is crucial for real-time spatial computing and immersive applications, requiring 4D representations that render stably from free viewpoints. Existing feed-forward methods rapidly reconstruct scenes by predicting Gaussian representations aligned with individual input observations, such as views or timesteps. This observation-wise discrete prediction prevents them from directly consolidating multi-view and temporal observations into a shared continuous, compact 4D representation, resulting in temporal flickering and redundant Gaussian primitives. Conversely, optimization-based methods achieve spatiotemporal consistency and compactness, but their costly per-scene optimization limits low-latency applications. To bridge this gap, we introduce PointSplatV2, a query-based feed-forward framework for reconstructing 4D Gaussians. Given multi-view temporal observations, PointSplatV2 first uses a multi-view image encoder to construct a latent field from the input frames. It then builds key-spatiotemporal queries that sparsely yet completely cover the spatial projection of the 4D scene at a key timestep. Each query then aggregates features from this latent field via cross-attention and directly decodes a 4D Gaussian representation. This simple yet effective formulation gathers temporal observations onto shared queries to avoid dense per-frame discrete prediction, and lets the continuous representation render stably across time. To extend this formulation to longer sequences, we introduce the Boundary-Aware Sequential Training (BAST) strategy, which enforces temporal coherence at sequence interfaces. Experiments show that PointSplatV2 outperforms the evaluated feed-forward 4D baseline in quality and compactness at low latency.
 </details>
 
+
+#### 25. Mosaic4D: Ray-Anchored 4D Mesh Generation
+Robin Borth, Matthias Nießner
+
+(Technical University of Munich)
+
+<details span>
+<summary><b>Abstract</b></summary>
+Generating high-quality 4D meshes from video, a key step toward building dynamic virtual worlds, requires a precise correspondence between each frame's image evidence and the generated geometry. Existing 4D generators generate the whole sequence in one canonical box, which costs resolution and quality under large translations and deformations. We introduce Mosaic4D, which generates every frame in its own tight box anchored on the frame's camera rays and solves for the placement of all boxes jointly, so the geometry always projects exactly onto its pixels while the frames exchange information implicitly in latent space. By design, this per-frame conditioning avoids inconsistent feature aggregation, remains valid under deformation, and enables single-image, multi-view and dynamic generation in one unified architecture. We further propose a novel box token from which the model resolves each frame's relative scale, which moves the box along its rays and recovers the object's relative depth; at test time, a ray-anchored box optimization places a tight box around the object. Mosaic4D generates high-quality 4D meshes and sets the state of the art on ActionBench and on our new, more challenging Mosaic4DBench with large deformations. Anchored in the input camera, Mosaic4D also generates 4D scenes by decomposing a single video into its static part and moving objects.
+</details>
+
 -----
 
 </details>
@@ -978,6 +989,7 @@ On-the-fly dynamic reconstruction is crucial for real-time spatial computing and
 | 2026 | **4DAnything: Generalizable Feed-Forward 4D Reconstruction In-The-Wild**  | 1 Dec 2026  |          [Link](https://arxiv.org/abs/2612.02443)          | [Link](https://github.com/nathalie000/4DAnything) | [Link](https://4danything.github.io/) |
 | 2026 | **WorldBind: Explicit Correspondence Makes 4D Composition Easy**  | 7 Dec 2026  |          [Link](https://arxiv.org/abs/2612.11686)          | Coming Soon! | [Link](https://worldbind.github.io/) |
 | 2026 | **PointSplatV2: Query-Based Feed-Forward 4D Gaussian Reconstruction**  | 7 Dec 2026  |          [Link](https://arxiv.org/abs/2612.11717v1)          | [Link](https://github.com/aigc3d/PointSplatV2) | [Link](https://aigc3d.github.io/PointSplatV2/) |
+| 2026 | **Mosaic4D: Ray-Anchored 4D Mesh Generation**  | 11 Dec 2026  |          [Link](https://arxiv.org/abs/2612.18685)          | [Link](https://github.com/robinborth/Mosaic4D) | [Link](https://robinborth.com/mosaic4d/) |
 
 <details close>
 <summary>ArXiv Papers References</summary>
@@ -1187,6 +1199,13 @@ On-the-fly dynamic reconstruction is crucial for real-time spatial computing and
       eprint={2612.11717},
       archivePrefix={arXiv},
       url={https://arxiv.org/abs/2612.11717},
+}
+
+@article{borth2026mosaic4d,
+  title={Mosaic4D: Ray-Anchored 4D Mesh Generation},
+  author={Borth, Robin and Nie{\ss}ner, Matthias},
+  journal={arXiv preprint arXiv:2612.18685},
+  year={2026}
 }
 
 ```
