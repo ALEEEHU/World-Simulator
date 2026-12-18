@@ -415,6 +415,7 @@ Transformer-based Architectures.
 ### World Model Benchmark
 * [NeurIPS 2026] **WorldModelBench: Judging Video Generation Models As World Models** [[Paper](https://arxiv.org/abs/2502.20694)] [[GitHub](https://github.com/WorldModelBench-Team/WorldModelBench)] [[Project Page](https://worldmodelbench-team.github.io/)]
 * [arXiv 2026] **PlayWorld: Benchmarking World Models with Agent Players over Long-Horizon Objectives** [[Paper](https://arxiv.org/abs/2608.13552)] [[GitHub](https://github.com/kxding/PlayWorld)] [[Project Page](https://kxding.github.io/project/PlayWorld/)]
+* [arXiv 2026] **WorldAtlas: A Unified Large-Scale Benchmark for World Generation toward World Intelligence** [[Paper](https://arxiv.org/abs/2612.29238)] [[GitHub](https://github.com/OpenEnvision/WorldAtlas)] [[Project Page](https://worldatlas.worldatlas-site.workers.dev/)]
 * [GitHub 2026] **Modo: An Open Simulator for Checking Whether Robot World Models Rank Policies Like Physics** [[GitHub](https://github.com/CLICKPCLICK/modo-sim)] [[Project Page](https://huggingface.co/spaces/clickpclick/modo-pusht-env)]
 
 ### World Foundation Model Platform
