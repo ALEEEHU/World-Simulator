@@ -959,6 +959,16 @@ Robin Borth, Matthias Nießner
 Generating high-quality 4D meshes from video, a key step toward building dynamic virtual worlds, requires a precise correspondence between each frame's image evidence and the generated geometry. Existing 4D generators generate the whole sequence in one canonical box, which costs resolution and quality under large translations and deformations. We introduce Mosaic4D, which generates every frame in its own tight box anchored on the frame's camera rays and solves for the placement of all boxes jointly, so the geometry always projects exactly onto its pixels while the frames exchange information implicitly in latent space. By design, this per-frame conditioning avoids inconsistent feature aggregation, remains valid under deformation, and enables single-image, multi-view and dynamic generation in one unified architecture. We further propose a novel box token from which the model resolves each frame's relative scale, which moves the box along its rays and recovers the object's relative depth; at test time, a ray-anchored box optimization places a tight box around the object. Mosaic4D generates high-quality 4D meshes and sets the state of the art on ActionBench and on our new, more challenging Mosaic4DBench with large deformations. Anchored in the input camera, Mosaic4D also generates 4D scenes by decomposing a single video into its static part and moving objects.
 </details>
 
+#### 26. PhenoGen: Per-Genotype 4D Plant Generation from Reconstructed Plants
+Jorge Vazquez, Alejandro Garcia, Zhongjie Ji, James Schnable, Bedrich Benes
+
+(Purdue University, University of Nebraska-Lincoln)
+
+<details span>
+<summary><b>Abstract</b></summary>
+Modern plant phenotyping focuses on identifying genotypes that optimize yield across different environments. Plant scientists capture plant scans over time and measure traits to assess each genotype, which requires reconstructing the scans to measure traits accurately. However, the available real datasets are limited and lack labels, so synthetic datasets have previously helped fill this gap. But the developmental (4D) labeled data required to tune them is scarce. We introduce PhenoGen, a neuro-symbolic reconstruction approach that obtains procedural descriptors of plants over time, provides a labeled representation of the plant by design, and uses the reconstructed plants to fit a generator per genotype, so new plants of each measured genotype can be generated and grown. PhenoGen reconstructed 1.39 TB of raw data that represent 80 growing plants. We used 60 to fit our generator, and held out the remaining plants for evaluation. We tested our reconstruction on 104 held-out plants from the MaizeField3D dataset, recovering 94% of the leaves (F1 0.916) and measuring leaf length with a median error of 5.4 cm. Our generated plants rank the 20 genotypes on six traits as consistently as one real plant per genotype (Spearman 0.58 vs. 0.51) and preserve the direction of 96% of clear genotype differences, on par with growth curves and learned generators (0.57-0.62), with heritability closest to real plants. They add realistic posture and leaf shape, bringing their scans closer to real plants than other baselines. We also grow each held-out plant again from its first scan. The regrown plant follows its real season as closely as another real plant of its genotype does (0.96 vs. 0.97 in units of real spread). 
+</details>
+
 -----
 
 </details>
@@ -991,6 +1001,7 @@ Generating high-quality 4D meshes from video, a key step toward building dynamic
 | 2026 | **WorldBind: Explicit Correspondence Makes 4D Composition Easy**  | 7 Dec 2026  |          [Link](https://arxiv.org/abs/2612.11686)          | Coming Soon! | [Link](https://worldbind.github.io/) |
 | 2026 | **PointSplatV2: Query-Based Feed-Forward 4D Gaussian Reconstruction**  | 7 Dec 2026  |          [Link](https://arxiv.org/abs/2612.11717v1)          | [Link](https://github.com/aigc3d/PointSplatV2) | [Link](https://aigc3d.github.io/PointSplatV2/) |
 | 2026 | **Mosaic4D: Ray-Anchored 4D Mesh Generation**  | 11 Dec 2026  |          [Link](https://arxiv.org/abs/2612.18685)          | [Link](https://github.com/robinborth/Mosaic4D) | [Link](https://robinborth.com/mosaic4d/) |
+| 2026 | **PhenoGen: Per-Genotype 4D Plant Generation from Reconstructed Plants**  | 16 Dec 2026  |          [Link](https://arxiv.org/abs/2612.25749)          | [Link](https://github.com/JorgeAskur/PhenoGen) | -- |
 
 <details close>
 <summary>ArXiv Papers References</summary>
@@ -1206,6 +1217,13 @@ Generating high-quality 4D meshes from video, a key step toward building dynamic
   title={Mosaic4D: Ray-Anchored 4D Mesh Generation},
   author={Borth, Robin and Nie{\ss}ner, Matthias},
   journal={arXiv preprint arXiv:2612.18685},
+  year={2026}
+}
+
+@article{vazquez2026phenogen,
+  title={PhenoGen: Per-Genotype 4D Plant Generation from Reconstructed Plants},
+  author={Vazquez, Jorge and Garcia, Alejandro and Ji, Zhongjie and Schnable, James and Benes, Bedrich},
+  journal={arXiv preprint arXiv:2612.25749},
   year={2026}
 }
 
