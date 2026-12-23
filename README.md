@@ -969,6 +969,16 @@ Jorge Vazquez, Alejandro Garcia, Zhongjie Ji, James Schnable, Bedrich Benes
 Modern plant phenotyping focuses on identifying genotypes that optimize yield across different environments. Plant scientists capture plant scans over time and measure traits to assess each genotype, which requires reconstructing the scans to measure traits accurately. However, the available real datasets are limited and lack labels, so synthetic datasets have previously helped fill this gap. But the developmental (4D) labeled data required to tune them is scarce. We introduce PhenoGen, a neuro-symbolic reconstruction approach that obtains procedural descriptors of plants over time, provides a labeled representation of the plant by design, and uses the reconstructed plants to fit a generator per genotype, so new plants of each measured genotype can be generated and grown. PhenoGen reconstructed 1.39 TB of raw data that represent 80 growing plants. We used 60 to fit our generator, and held out the remaining plants for evaluation. We tested our reconstruction on 104 held-out plants from the MaizeField3D dataset, recovering 94% of the leaves (F1 0.916) and measuring leaf length with a median error of 5.4 cm. Our generated plants rank the 20 genotypes on six traits as consistently as one real plant per genotype (Spearman 0.58 vs. 0.51) and preserve the direction of 96% of clear genotype differences, on par with growth curves and learned generators (0.57-0.62), with heritability closest to real plants. They add realistic posture and leaf shape, bringing their scans closer to real plants than other baselines. We also grow each held-out plant again from its first scan. The regrown plant follows its real season as closely as another real plant of its genotype does (0.96 vs. 0.97 in units of real spread). 
 </details>
 
+#### 27. ActionMeshV2: Self-Supervised 3D Shape Factorization for Long 4D Generation
+Remy Sabathier, David Novotny, Niloy J. Mitra, Tom Monnier
+
+(Meta Reality Labs, SpAItial, University College London)
+
+<details span>
+<summary><b>Abstract</b></summary>
+Animating a 3D asset should change how it moves, not what it is. Yet recent feed-forward video-to-4D methods either regenerate the 3D latent of the asset at every frame, which is costly and lets its shape degrade, or only generate motion specific to mesh vertices or 3D Gaussians. We introduce ActionMeshV2, which animates a given 3D asset to follow the motion of a video, by building on generic VecSet latents of pretrained 3D generators. Our key insight is to factorize this 3D latent into a fixed identity, describing the shape of the asset, and a compact pose, given by a sparse set of explicit deformation nodes on its surface. Specifically, a learned decoupler extracts an identity from the latent, and, its counterpart, the coupler combines it with the nodes of any new pose to recover the latent of the animated asset. Animation thus reduces to generating pose sequences, with a motion diffusion model conditioned on the video and on the identity extracted once from the reference. This motion space is compact, with only 128 nodes per frame instead of thousands of latent tokens, and representation-agnostic, so that a single motion diffusion model animates both meshes and 3D Gaussians. Moreover, since the identity is never generated, it cannot drift, even on long sequences. On ActionBench, ActionMeshV2 outperforms prior work for both representations while being 11x faster than ActionMesh end to end, and improves over it by up to 23% on long sequences.
+</details>
+
 -----
 
 </details>
@@ -1002,6 +1012,7 @@ Modern plant phenotyping focuses on identifying genotypes that optimize yield ac
 | 2026 | **PointSplatV2: Query-Based Feed-Forward 4D Gaussian Reconstruction**  | 7 Dec 2026  |          [Link](https://arxiv.org/abs/2612.11717v1)          | [Link](https://github.com/aigc3d/PointSplatV2) | [Link](https://aigc3d.github.io/PointSplatV2/) |
 | 2026 | **Mosaic4D: Ray-Anchored 4D Mesh Generation**  | 11 Dec 2026  |          [Link](https://arxiv.org/abs/2612.18685)          | [Link](https://github.com/robinborth/Mosaic4D) | [Link](https://robinborth.com/mosaic4d/) |
 | 2026 | **PhenoGen: Per-Genotype 4D Plant Generation from Reconstructed Plants**  | 16 Dec 2026  |          [Link](https://arxiv.org/abs/2612.25749)          | [Link](https://github.com/JorgeAskur/PhenoGen) | -- |
+| 2026 | **ActionMeshV2: Self-Supervised 3D Shape Factorization for Long 4D Generation**  | 17 Dec 2026  |          [Link](https://arxiv.org/abs/2612.29558)          | [Link](https://github.com/facebookresearch/ActionMeshV2) | [Link](https://actionmeshv2.rsabathier.com/) |
 
 <details close>
 <summary>ArXiv Papers References</summary>
@@ -1225,6 +1236,16 @@ Modern plant phenotyping focuses on identifying genotypes that optimize yield ac
   author={Vazquez, Jorge and Garcia, Alejandro and Ji, Zhongjie and Schnable, James and Benes, Bedrich},
   journal={arXiv preprint arXiv:2612.25749},
   year={2026}
+}
+
+@misc{sabathier2026actionmeshv2selfsupervised3dshape,
+      title={ActionMeshV2: Self-Supervised 3D Shape Factorization for Long 4D Generation}, 
+      author={Remy Sabathier and David Novotny and Niloy J. Mitra and Tom Monnier},
+      year={2026},
+      eprint={2612.29558},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2612.29558}, 
 }
 
 ```
